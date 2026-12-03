@@ -323,17 +323,11 @@ function pocetna(L) {
     return `<li><a href="${L.stranice.usluge}#${k}"><strong>${u.naziv}</strong><span>${u.kratko}</span><i>${strelica}</i></a></li>`;
   }).join("")}</ul></div>`).join("");
   return `
-<section class="hero" aria-labelledby="hero-n">
-<canvas class="oblak" aria-hidden="true"></canvas>
+<section class="hero hero-s-videom" aria-labelledby="hero-n">
+<video class="hero-video" muted playsinline loop preload="none" aria-hidden="true" poster="${prefiks(L)}assets/video/hero-poster.jpg" data-src="${prefiks(L)}assets/video/hero-1600.mp4" data-src-mob="${prefiks(L)}assets/video/hero-720.mp4" data-poster-mob="${prefiks(L)}assets/video/hero-poster-mob.jpg"></video>
 <div class="omot">
 <div class="hero-gore">
 <p class="oznaka">${H.mjesto}</p>
-<dl class="ocitavanje" aria-hidden="true">
-<dt>${H.tacka}</dt><dd id="o-t">0427</dd>
-<dt>Y</dt><dd id="o-y">6 603 456,40</dd>
-<dt>X</dt><dd id="o-x">4 700 271,44</dd>
-<dt>${H.visina}</dt><dd id="o-h" class="hv">48,62 m</dd>
-</dl>
 </div>
 <div class="hero-dole">
 <h1 id="hero-n">${H.naslov}</h1>

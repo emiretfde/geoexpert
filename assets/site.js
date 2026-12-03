@@ -32,6 +32,23 @@
   };
   var fbm = function (x, y) { return sum(x, y) * 0.5 + sum(x * 2.03 + 17, y * 2.03 + 9) * 0.27 + sum(x * 4.1 + 31, y * 4.1 + 5) * 0.15 + sum(x * 8.3 + 3, y * 8.3 + 41) * 0.08; };
 
+  /* ---------- hero video: manja verzija na telefonu, samo slika uz uštedu podataka ili smanjene animacije ---------- */
+  (function () {
+    var v = document.querySelector("video.hero-video");
+    if (!v) return;
+    var mob = window.innerWidth < 760;
+    if (mob && v.dataset.posterMob) v.setAttribute("poster", v.dataset.posterMob);
+    var stedi = navigator.connection && navigator.connection.saveData;
+    if (redukovano || stedi) return;
+    v.src = mob ? v.dataset.srcMob : v.dataset.src;
+    v.muted = true;
+    var pusti = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) { if (e[0].isIntersecting && !document.hidden) pusti(); else v.pause(); }, { threshold: 0.05 }).observe(v);
+    } else pusti();
+    document.addEventListener("visibilitychange", function () { if (document.hidden) v.pause(); else pusti(); });
+  })();
+
   /* ---------- Viber: format linka po uređaju (provjereno na pravim telefonima) ----------
      iPhone: viber://contact?number=%2B...  |  Android: viber://chat?number=... (bez +)  |  računar: chat?number=%2B... */
   (function () {
